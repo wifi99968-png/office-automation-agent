@@ -1,0 +1,35 @@
+{
+  "project": {
+    "name": "企业办公自动化系统",
+    "version": "1.0.0",
+    "description": "基于OpenClaw的智能办公助手"
+  },
+  "model": {
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "temperature": 0.7,
+    "maxTokens": 2048
+  },
+  "email": {
+    "imapHost": "imap.example.com",
+    "imapPort": 993,
+    "imapSecure": true,
+    "checkIntervalMinutes": 10
+  },
+  "feishu": {
+    "appId": "",
+    "appSecret": "",
+    "webhookUrl": "",
+    "encryptKey": ""
+  },
+  "database": {
+    "path": "./data/office_automation.db"
+  },
+  "team": {
+    "members": [
+      { "id": "user001", "name": "成员A", "role": "开发" },
+      { "id": "user002", "name": "成员B", "role": "测试" },
+      { "id": "user003", "name": "成员C", "role": "产品" }
+    ]
+  }
+}

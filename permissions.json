@@ -1,0 +1,61 @@
+{
+  "agents": {
+    "email-agent": {
+      "level": 1,
+      "description": "受限写 - 可读写邮件配置目录",
+      "allowedPaths": ["./config/", "./data/"],
+      "allowedCommands": [],
+      "network": {
+        "allow": ["imap.example.com", "open.feishu.cn"],
+        "deny": ["*"]
+      }
+    },
+    "minutes-agent": {
+      "level": 0,
+      "description": "只读 - 仅读取会议纪要模板",
+      "allowedPaths": ["./templates/", "./data/"],
+      "allowedCommands": [],
+      "network": {
+        "allow": ["open.feishu.cn"],
+        "deny": ["*"]
+      }
+    },
+    "assign-agent": {
+      "level": 1,
+      "description": "受限写 - 可读写任务数据库",
+      "allowedPaths": ["./data/"],
+      "allowedCommands": [],
+      "network": {
+        "allow": ["open.feishu.cn"],
+        "deny": ["*"]
+      }
+    },
+    "summary-agent": {
+      "level": 0,
+      "description": "只读 - 仅读取日志数据",
+      "allowedPaths": ["./data/", "./logs/"],
+      "allowedCommands": [],
+      "network": {
+        "allow": ["open.feishu.cn"],
+        "deny": ["*"]
+      }
+    },
+    "notify-agent": {
+      "level": 0,
+      "description": "只读 - 仅发送通知消息",
+      "allowedPaths": [],
+      "allowedCommands": [],
+      "network": {
+        "allow": ["open.feishu.cn", "oapi.dingtalk.com"],
+        "deny": ["*"]
+      }
+    }
+  },
+  "global": {
+    "sandboxEnabled": true,
+    "auditLogEnabled": true,
+    "auditLogPath": "./logs/audit.log",
+    "maxRequestPerMinute": 60,
+    "sensitiveKeywords": ["password", "secret", "token", "api_key", "private_key"]
+  }
+}
